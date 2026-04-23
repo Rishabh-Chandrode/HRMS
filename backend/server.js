@@ -12,6 +12,7 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import leaveRoutes from "./routes/leaveRoutes.js";
 import organizationInfoRoutes from "./routes/organizationInfoRoutes.js";
 import configurationRoutes from "./routes/configurationRoutes.js";
+import overtimeRoutes from "./routes/overtimeRoutes.js";
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.use("/api/leave", leaveRoutes);
 app.use("/api/organization-info", organizationInfoRoutes);
 
 app.use("/api/configuration", configurationRoutes);
+app.use("/api/overtime", overtimeRoutes);
 
 // Default route
 app.get("/", (req, res) => {

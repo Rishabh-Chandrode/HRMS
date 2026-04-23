@@ -31,6 +31,7 @@ import Configurations from "./pages/Configurations.jsx";
 import CustomAttribute from "./pages/CustomAttribute.jsx";
 
 import NotFound from "./pages/NotFound.jsx";
+import OvertimeEntry from "./pages/OvertimeEntry.jsx";
 
 import "./App.css";
 
@@ -197,6 +198,16 @@ function App() {
           element={
             <ProtectedRoute allowedRoles={["Admin", "HR Manager"]}>
               <AddEmployee />
+            </ProtectedRoute>
+          }
+        />
+
+
+        <Route
+          path="/overtime-entry"
+          element={
+            <ProtectedRoute allowedRoles={["Admin", "HR Manager", "Supervisor"]}>
+              <OvertimeEntry />
             </ProtectedRoute>
           }
         />

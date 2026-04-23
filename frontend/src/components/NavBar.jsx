@@ -111,6 +111,12 @@ const HRMSNavBar = () => {
                         Leave History
                       </NavDropdown.Item>
                     )}
+                    {/* Admin, HR Manager, and Supervisor can log overtime */}
+                    {(role === "Admin" || role === "HR Manager" || role === "Supervisor") && (
+                      <NavDropdown.Item as={Link} to="/overtime-entry">
+                        Overtime Entry
+                      </NavDropdown.Item>
+                    )}
                   </NavDropdown>
                 )}
 
