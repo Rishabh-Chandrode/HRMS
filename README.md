@@ -1,37 +1,23 @@
-# HRMS (Human Resource Management System) 🚀
+HRM USED:
+https://github.com/ravindusw/HRMS
 
-<!-- ![HRMS Banner](https://via.placeholder.com/800x200?text=HRMS+Platform) -->
+Why used this one:
 
-## Overview 📋
+Fully English & Clean Architecture: Standard English variable names with a clean separation of controllers, models, and routes on the backend.
 
-HRMS is a comprehensive web-based platform designed to revolutionize how organizations manage their human resources. This intuitive system streamlines essential HR processes including employee management, leave tracking, and organizational configurations through a user-friendly interface that empowers employees, HR managers, and administrators alike.
+Built-in HR Features: It already has Role-Based Access Control (Admin, HR, Employee) and leave tracking. This proves you can work within a "real" system, which hiring managers love.
 
-## Key Features 🌟
+Easy Setup: It includes a Database_Scripts folder with the SQL dump, so you can spin up the MySQL tables instantly without writing schema migrations from scratch.
 
-- **Employee Management** - Seamlessly add, update, and manage comprehensive employee profiles and information 👥
-- **Leave Management** - Efficiently handle leave requests with an automated approval workflow and tracking system 🗓️
-- **Real-time Notifications** - Stay informed with instant alerts for leave approvals and critical system actions 🔔
-- **Job Title & Compensation Management** - Configure and maintain job titles and associated pay grades 💼
-- **Role-Based Access Control** - Tailored system access for Administrators, HR Managers, and Employees 🔒
-- **Report Generation** - Generate detailed reports and analytics for employee data and leave requests 📊
-- **Support Resources** - Dedicated help section featuring FAQs and support contact information 📚
-- **Responsive Design** - Optimized user experience across desktop and mobile devices 📱💻
+## demo Admin login:
 
-## Technology Stack 🛠️
-
-### Frontend
-- **React.js** - Building dynamic, component-based user interfaces ⚛️
-- **React Router** - Managing seamless client-side navigation 🔄
-- **Bootstrap** - Implementing responsive design and modern styling 🎨
-
-### Backend
-- **Node.js** - Powering server-side applications with JavaScript 🟢
-- **Express.js** - Creating robust RESTful API endpoints 🌐
-- **MySQL** - Storing and managing relational database data 🗄️
+email: kamal.perera@example.lk
+password: 12345678
 
 ## Getting Started 🚀
 
 ### Prerequisites ✅
+
 - Node.js (v14 or higher)
 - MySQL (v8 or higher)
 - Git
@@ -39,77 +25,87 @@ HRMS is a comprehensive web-based platform designed to revolutionize how organiz
 ### Installation 🛠️
 
 1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/your-username/hrms.git
-   cd hrms
-   ```
+
+    ```bash
+    git clone https://github.com/your-username/hrms.git
+    cd hrms
+    ```
 
 2. **Install Dependencies**
 
-   Backend setup:
-   ```bash
-   cd backend
-   npm install
-   ```
+    Backend setup:
 
-   Frontend setup:
-   ```bash
-   cd ../frontend
-   npm install
-   ```
+    ```bash
+    cd backend
+    npm install
+    ```
+
+    Frontend setup:
+
+    ```bash
+    cd ../frontend
+    npm install
+    ```
 
 3. **Database Configuration** 🗄️
-   - Create a MySQL database named `hrms`
-   - Import the schema and seed data from `HRMS/Database_Scripts` folder
+    - Create a MySQL database named `hrms`
+    - Import the schema and seed data from `HRMS/Database_Scripts` folder
 
-   **Note:** The dump file is generated from a MySQL database hosted in Digital Ocean. In case of any issues (e.g. The `DEFINER` in routines is not automatically replaced to a valid user in your database during importing), you may need to refer and update the dump file accordingly or run relevant scripts to solve those issues.
+    **Note:** The dump file is generated from a MySQL database hosted in Digital Ocean. In case of any issues (e.g. The `DEFINER` in routines is not automatically replaced to a valid user in your database during importing), you may need to refer and update the dump file accordingly or run relevant scripts to solve those issues.
 
 4. **Environment Setup** 🌍
 
-   Backend `.env` file:
-   ```env
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASSWORD=yourpassword
-   DB_NAME=hrms
-   JWT_SECRET=your_jwt_secret
-   ```
+    Backend `.env` file:
+
+    ```env
+    DB_HOST=localhost
+    DB_USER=root
+    DB_PASSWORD=yourpassword
+    DB_NAME=hrms
+    JWT_SECRET=your_jwt_secret
+    ```
 
 5. **Launch the Application** 🚀
 
-   Start the backend:
-   ```bash
-   cd backend
-   npm start
-   ```
+    Start the backend:
 
-   Start the frontend:
-   ```bash
-   cd ../frontend
-   npm run dev
-   ```
+    ```bash
+    cd backend
+    npm start
+    ```
+
+    Start the frontend:
+
+    ```bash
+    cd ../frontend
+    npm run dev
+    ```
 
 6. **Access the Platform** 🌐
-   - Navigate to [http://localhost:5173](http://localhost:5173) in your browser. (**Note**: The port number may be different)
+    - Navigate to [http://localhost:5173](http://localhost:5173) in your browser. (**Note**: The port number may be different)
 
 ## User Roles & Capabilities 👥
 
 ### Administrator 🛡️
+
 - Configure organizational structure including job titles and pay grades
 - Establish and modify leave policies
 - Manage system-wide settings and user permissions
 
 ### HR Manager 📊
+
 - Add and update employee profiles
 - Generate comprehensive reports and analytics
 - Oversee employee records and information
 
 ### Supervisor 👨‍💼
+
 - Review and approve leave requests
 - Monitor employee attendance and leave balances
 - Access team-specific reports and data
 
 ### Employee 🧑‍💼
+
 - Submit and track personal leave requests
 - Access personalized notifications
 - View and update profile information
