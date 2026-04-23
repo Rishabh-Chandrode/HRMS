@@ -9,6 +9,12 @@ Built-in HR Features: It already has Role-Based Access Control (Admin, HR, Emplo
 
 Easy Setup: It includes a Database_Scripts folder with the SQL dump, so you can spin up the MySQL tables instantly without writing schema migrations from scratch.
 
+### AI tools used:
+
+- Antigravity
+- ChatGPT
+- Gemini
+
 ## demo Admin login:
 
 email: kamal.perera@example.lk
