@@ -82,7 +82,7 @@ const ShowEmplyees=({initialEmployees})=>{
     };
 
     return (
-      <div className="container mt-4">
+      <div className="container lg:mt-4">
         
         <div className="mb-3 d-flex align-items-center">
         
@@ -98,45 +98,47 @@ const ShowEmplyees=({initialEmployees})=>{
         </select>
         <div className="results-count">{employees.length} results</div>
         </div>
-        <table className="table table-striped table-bordered w-100">
-          <thead className="thead-dark">
-            <tr>
-              <th className="id-column1">Employee ID</th>
-              <th className="id-column2">Name</th>
-              <th className="id-column3">Job Title</th>
-              <th className="id-column4">Department</th>
-              <th className="id-column-designation">Designation</th>
-              <th className="id-column5">Gender</th>
-              <th className="id-column6">Email</th>
-              <th className="id-column7">Has User Account?</th>
-              <th className="id-column8">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentEmployees.map(employee => (
-              <tr key={employee.id}>
-                <td className="id-columnid">{employee.id}</td>
-                <td>{employee.name}</td>
-                <td>{employee.job}</td>
-                <td>{employee.department}</td>
-                <td>{employee.designation}</td>
-                <td>{employee.gender}</td>
-                <td>{employee.email}</td>
-                {employee.username !==null ? (
-                  <td>Yes</td>
-                    ):(
-                      <td>No</td>
-                    )}
-
-                <td className="action-buttons">
-                  <button className="btn btn-primary btn-sm mr-2" onClick={() => handleViewButtonClick(employee.id)}>View</button>
-                  <button className="btn btn-warning btn-sm mr-2" onClick={() => handleEdit(employee.id)}>Edit</button>
-                  {/* <button className="btn btn-danger btn-sm" onClick={() => handleDelete(employee.id)}>Delete</button> */}
-                </td>
+        <div className="table-responsive">
+          <table className="table table-striped table-bordered w-100">
+            <thead className="thead-dark">
+              <tr>
+                <th className="id-column1">Employee ID</th>
+                <th className="id-column2">Name</th>
+                <th className="id-column3">Job Title</th>
+                <th className="id-column4">Department</th>
+                <th className="id-column-designation">Designation</th>
+                <th className="id-column5">Gender</th>
+                <th className="id-column6">Email</th>
+                <th className="id-column7">Has User Account?</th>
+                <th className="id-column8">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {currentEmployees.map(employee => (
+                <tr key={employee.id}>
+                  <td className="id-columnid">{employee.id}</td>
+                  <td>{employee.name}</td>
+                  <td>{employee.job}</td>
+                  <td>{employee.department}</td>
+                  <td>{employee.designation}</td>
+                  <td>{employee.gender}</td>
+                  <td>{employee.email}</td>
+                  {employee.username !==null ? (
+                    <td>Yes</td>
+                      ):(
+                        <td>No</td>
+                      )}
+
+                  <td className="action-buttons">
+                    <button className="btn btn-primary btn-sm mr-2" onClick={() => handleViewButtonClick(employee.id)}>View</button>
+                    <button className="btn btn-warning btn-sm mr-2" onClick={() => handleEdit(employee.id)}>Edit</button>
+                    {/* <button className="btn btn-danger btn-sm" onClick={() => handleDelete(employee.id)}>Delete</button> */}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <div className="d-flex justify-content-between align-items-center">
           <button className="btn btn-primary btn-sm mr-2" onClick={ShowPrevious} disabled={currentPage === 1}>Previous</button>
           <span>Page {currentPage} of {totalPages}</span>
