@@ -105,6 +105,7 @@ const ShowEmplyees=({initialEmployees})=>{
               <th className="id-column2">Name</th>
               <th className="id-column3">Job Title</th>
               <th className="id-column4">Department</th>
+              <th className="id-column-designation">Designation</th>
               <th className="id-column5">Gender</th>
               <th className="id-column6">Email</th>
               <th className="id-column7">Has User Account?</th>
@@ -118,6 +119,7 @@ const ShowEmplyees=({initialEmployees})=>{
                 <td>{employee.name}</td>
                 <td>{employee.job}</td>
                 <td>{employee.department}</td>
+                <td>{employee.designation}</td>
                 <td>{employee.gender}</td>
                 <td>{employee.email}</td>
                 {employee.username !==null ? (

@@ -28,7 +28,8 @@ const EditemployeeData = () => {
     NIC: false,
     first_name: false,
     last_name: false,
-    salary: false
+    salary: false,
+    designation: false
   });
   
 
@@ -172,7 +173,8 @@ const EditemployeeData = () => {
       dependents: employee.dependents,
       emergency_contacts: employee.emergency_contacts,
       custom_Attributes: coustumattributes,
-      salary: employee.salary
+      salary: employee.salary,
+      designation: employee.designation
     };
     //console.log(employeeChanges);
     
@@ -292,6 +294,12 @@ const EditemployeeData = () => {
     setEmployee((prevEmployee) => ({
       ...prevEmployee,
       salary: e.target.value
+    }));
+  }
+  const handleDesignationChange = (e) => {
+    setEmployee((prevEmployee) => ({
+      ...prevEmployee,
+      designation: e.target.value
     }));
   }
 
@@ -497,6 +505,29 @@ const EditemployeeData = () => {
           )}
           <button type="button" className="change-button" onClick={() => toggleEditable('salary')}>
             {editableFields.salary ? 'Save Salary' : 'Change Salary'}
+          </button>
+        </label>
+
+        <label>
+          Designation:
+          {editableFields.designation ? (
+            <select
+              name="designation"
+              value={employee.designation}
+              onChange={handleDesignationChange}
+              required
+            >
+              <option value="Mason">Mason</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Plumber">Plumber</option>
+              <option value="Supervisor">Supervisor</option>
+              <option value="Helper">Helper</option>
+            </select>
+          ) : (
+            <span>{employee.designation}</span>
+          )}
+          <button type="button" className="change-button" onClick={() => toggleEditable('designation')}>
+            {editableFields.designation ? 'Save Designation' : 'Change Designation'}
           </button>
         </label>
 

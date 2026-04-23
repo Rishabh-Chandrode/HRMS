@@ -113,6 +113,7 @@ export const addEmployee = (req, res) => {
     Dependent_Contact_Number,
     custom_attributes,
     Salary,
+    Designation,
   } = req.body;
 
   const formatDate = (date) =>
@@ -125,7 +126,7 @@ export const addEmployee = (req, res) => {
   }
 
   const query = `
-    CALL add_Employee(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+    CALL add_Employee(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
   `;
 
   const values = [
@@ -156,6 +157,7 @@ export const addEmployee = (req, res) => {
     makeNullIfEmpty(Dependant_Gender),
     makeNullIfEmpty(Dependent_Contact_Number),
     makeNullIfEmpty(Salary),
+    makeNullIfEmpty(Designation),
   ];
   console.log(req.body);
 

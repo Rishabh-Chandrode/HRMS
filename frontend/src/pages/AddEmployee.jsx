@@ -42,6 +42,7 @@ const AddEmployee = () => {
     Dependent_Contact_Number: "",
     custom_attributes: [],
     Salary: "",
+    Designation: "",
   });
 
   const [supervisors, setSupervisors] = useState([]);
@@ -341,6 +342,26 @@ const AddEmployee = () => {
                           {job.title}
                         </option>
                       ))}
+                    </Form.Select>
+                  </InputGroup>
+                </Form.Group>
+                <Form.Group className="mb-3">
+                  <Form.Label>Designation:</Form.Label>
+                  <InputGroup>
+                    <Form.Select
+                      name="Designation"
+                      onChange={handleChange}
+                      value={employeeData.Designation}
+                      required
+                    >
+                      <option value="" disabled>
+                        Select Designation
+                      </option>
+                      <option value="Mason">Mason</option>
+                      <option value="Electrician">Electrician</option>
+                      <option value="Plumber">Plumber</option>
+                      <option value="Supervisor">Supervisor</option>
+                      <option value="Helper">Helper</option>
                     </Form.Select>
                   </InputGroup>
                 </Form.Group>

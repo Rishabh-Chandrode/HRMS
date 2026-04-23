@@ -141,6 +141,9 @@ const HrView = () => {
               <span>Employment Type:</span> {employee.employment_status}
             </div>
             <div className="profile-field">
+              <span>Designation:</span> {employee.designation}
+            </div>
+            <div className="profile-field">
               <span>Salary:</span> {employee.salary}
             </div>
             <div className="profile-field">

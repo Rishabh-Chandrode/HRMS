@@ -17,7 +17,8 @@ export const updateEmployeeData = (req, res) => {
     dependents,
     emergency_contacts,
     custom_Attributes,
-    salary
+    salary,
+    designation
 
   } = req.body;
   
@@ -43,7 +44,7 @@ export const updateEmployeeData = (req, res) => {
       phone_number: dependent.phone_number,
     }));
 
-  const query = `CALL UpdateEmployeeDataInDataBase(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  const query = `CALL UpdateEmployeeDataInDataBase(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
   const values = [
     employeeId,
@@ -60,7 +61,8 @@ export const updateEmployeeData = (req, res) => {
     phoneNumbersJson,
     JSON.stringify(processedDependents),  // Use processed dependents
     emergencyContactsJson,
-    salary
+    salary,
+    designation
   ];
 
   db.query(query, values, (err, results) => {
