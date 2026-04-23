@@ -41,6 +41,7 @@ const AddEmployee = () => {
     Dependant_Gender: "",
     Dependent_Contact_Number: "",
     custom_attributes: [],
+    Salary: "",
   });
 
   const [supervisors, setSupervisors] = useState([]);
@@ -417,6 +418,19 @@ const AddEmployee = () => {
                     name="Termination_Date"
                     value={employeeData.Termination_Date}
                     onChange={handleChange}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3">
+                  <Form.Label>Basic Salary:</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="Salary"
+                    min="0"
+                    step="0.01"
+                    value={employeeData.Salary}
+                    onChange={handleChange}
+                    required
+                    placeholder="Enter salary (e.g. 50000)"
                   />
                 </Form.Group>
               </Col>

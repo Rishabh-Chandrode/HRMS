@@ -112,6 +112,7 @@ export const addEmployee = (req, res) => {
     Dependant_Gender,
     Dependent_Contact_Number,
     custom_attributes,
+    Salary,
   } = req.body;
 
   const formatDate = (date) =>
@@ -119,8 +120,12 @@ export const addEmployee = (req, res) => {
 
   const makeNullIfEmpty = (value) => (value === "" ? null : value);
 
+  if (Salary && parseFloat(Salary) < 0) {
+    return res.status(400).send("Salary must be a positive number");
+  }
+
   const query = `
-    CALL add_Employee(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, ?);
+    CALL add_Employee(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
   `;
 
   const values = [
@@ -150,6 +155,7 @@ export const addEmployee = (req, res) => {
     formatDate(makeNullIfEmpty(Dependant_DOB)),
     makeNullIfEmpty(Dependant_Gender),
     makeNullIfEmpty(Dependent_Contact_Number),
+    makeNullIfEmpty(Salary),
   ];
   console.log(req.body);
 

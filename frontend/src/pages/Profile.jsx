@@ -27,6 +27,7 @@ const Profile = () => {
   if (!profileData) {
     return <div className="loading">Loading...</div>;
   }
+  console.log("profile data", profileData);
 
   const { custom_attributes } = profileData;
 
@@ -70,6 +71,9 @@ const Profile = () => {
               </div>
               <div className="profile-field">
                 <span>Pay Grade:</span> {profileData?.pay_grade}
+              </div>
+              <div className="profile-field">
+                <span>Salary:</span> {profileData?.salary}
               </div>
               <div className="custom-attribute">
                 {custom_attributes.key1_name && custom_attributes.value1 && (

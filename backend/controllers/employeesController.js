@@ -62,6 +62,7 @@ export const getEmployeeByIdForHr = (req, res) => {
             marital_state: employeeResults[0][0].marital_state,
             email: employeeResults[0][0].email,
             address: employeeResults[0][0].address,
+            salary: employeeResults[0][0].salary,
             supervisor_name: employeeResults[0][0].supervisor_name,
             phone_numbers: [],
             dependents: [],

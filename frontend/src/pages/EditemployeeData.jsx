@@ -27,7 +27,8 @@ const EditemployeeData = () => {
     birthday: false,
     NIC: false,
     first_name: false,
-    last_name: false
+    last_name: false,
+    salary: false
   });
   
 
@@ -170,9 +171,8 @@ const EditemployeeData = () => {
       phone_numbers: employee.phone_numbers,
       dependents: employee.dependents,
       emergency_contacts: employee.emergency_contacts,
-      custom_Attributes: coustumattributes
-
-      
+      custom_Attributes: coustumattributes,
+      salary: employee.salary
     };
     //console.log(employeeChanges);
     
@@ -285,6 +285,13 @@ const EditemployeeData = () => {
     setEmployee((prevEmployee) => ({
       ...prevEmployee,
       last_name: e.target.value
+    }));
+  }
+
+  const handleSalaryChange = (e) => {
+    setEmployee((prevEmployee) => ({
+      ...prevEmployee,
+      salary: e.target.value
     }));
   }
 
@@ -471,6 +478,25 @@ const EditemployeeData = () => {
           )}
           <button type="button" className="change-button" onClick={() => toggleEditable('pay_grade')}>
             {editableFields.pay_grade ? 'Save Pay Grade' : 'Change Pay Grade'}
+          </button>
+        </label>
+        <label>
+          Salary:
+          {editableFields.salary ? (
+            <input
+              type="number"
+              name="salary"
+              min="0"
+              step="0.01"
+              value={employee.salary}
+              onChange={handleSalaryChange}
+              required
+            />
+          ) : (
+            <span>{employee.salary}</span>
+          )}
+          <button type="button" className="change-button" onClick={() => toggleEditable('salary')}>
+            {editableFields.salary ? 'Save Salary' : 'Change Salary'}
           </button>
         </label>
 

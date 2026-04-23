@@ -16,11 +16,14 @@ export const updateEmployeeData = (req, res) => {
     phone_numbers,
     dependents,
     emergency_contacts,
-    custom_Attributes
+    custom_Attributes,
+    salary
 
   } = req.body;
   
-
+  if (salary && parseFloat(salary) < 0) {
+    return res.status(400).send('Salary must be a positive number');
+  }
 
   // JSON Stringify if arrays are being passed directly
   const phoneNumbersJson = JSON.stringify(phone_numbers);
@@ -40,7 +43,7 @@ export const updateEmployeeData = (req, res) => {
       phone_number: dependent.phone_number,
     }));
 
-  const query = `CALL UpdateEmployeeDataInDataBase(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  const query = `CALL UpdateEmployeeDataInDataBase(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
   const values = [
     employeeId,
@@ -57,6 +60,7 @@ export const updateEmployeeData = (req, res) => {
     phoneNumbersJson,
     JSON.stringify(processedDependents),  // Use processed dependents
     emergencyContactsJson,
+    salary
   ];
 
   db.query(query, values, (err, results) => {

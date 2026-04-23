@@ -1766,6 +1766,7 @@ SELECT
     employee.date_of_birth as birthday,
     employee.gender,
     employee.job_title_id,
+    employee.salary,
     job_title.title as job_title, 
     employee.pay_grade_id,
     pay_grade.name as pay_grade,
