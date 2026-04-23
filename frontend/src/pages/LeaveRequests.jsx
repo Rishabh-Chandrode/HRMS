@@ -85,8 +85,8 @@ const LeaveRequests = () => {
             <tr key={index} className={`status-${request.status}`}>
               <td>{request.first_name}</td>
               <td>{request.type}</td>
-              <td>{new Date(request.start_date).toLocaleDateString()}</td>
-              <td>{new Date(request.end_date).toLocaleDateString()}</td>
+              <td>{new Date(request.start_date).toLocaleDateString("en-GB")}</td>
+              <td>{new Date(request.end_date).toLocaleDateString("en-GB")}</td>
               <td>{request.balance}</td>
               <td>{request.reason}</td>
               <td>

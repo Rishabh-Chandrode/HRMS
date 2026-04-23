@@ -45,8 +45,8 @@ const MyLeaves = () => {
             {leaveHistory.map((leave, index) => (
               <tr key={index}>
                 <td>{leave.type}</td>
-                <td>{new Date(leave.start_date).toLocaleDateString()}</td>
-                <td>{new Date(leave.end_date).toLocaleDateString()}</td>
+                <td>{new Date(leave.start_date).toLocaleDateString("en-GB")}</td>
+                <td>{new Date(leave.end_date).toLocaleDateString("en-GB")}</td>
                 <td className={`leave-status ${leave.status.toLowerCase()}`}>
                   {leave.status}
                 </td>

@@ -59,7 +59,7 @@ const EmployeeReport = () => {
       doc.text(`Employee ID: ${emp.employee_id}`, 10, yOffset + 10);
       doc.text(`First Name: ${emp.first_name}`, 10, yOffset + 20);
       doc.text(`Last Name: ${emp.last_name}`, 10, yOffset + 30);
-      doc.text(`Date of Birth: ${emp.date_of_birth}`, 10, yOffset + 40);
+      doc.text(`Date of Birth: ${new Date(emp.date_of_birth).toLocaleDateString("en-GB")}`, 10, yOffset + 40);
       doc.text(`Address: ${emp.address}`, 10, yOffset + 50);
       doc.text(`Position: ${emp.job_title}`, 10, yOffset + 60);
       doc.text(`Email: ${emp.email}`, 10, yOffset + 70);
@@ -115,7 +115,7 @@ const EmployeeReport = () => {
                   <td>{emp.employee_id}</td>
                   <td>{emp.first_name}</td>
                   <td>{emp.last_name}</td>
-                  <td>{emp.date_of_birth}</td>
+                  <td>{new Date(emp.date_of_birth).toLocaleDateString("en-GB")}</td>
                   <td>{emp.address}</td>
                   <td>{emp.job_title}</td>
                   <td>{emp.email}</td>

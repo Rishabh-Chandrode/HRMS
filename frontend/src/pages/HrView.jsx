@@ -135,7 +135,7 @@ const HrView = () => {
           
             
             <div className="profile-field">
-              <span>Hired Date:</span> {employee.hired_date}
+              <span>Hired Date:</span> {new Date(employee.hired_date).toLocaleDateString("en-GB")}
             </div>
             <div className="profile-field">
               <span>Employment Type:</span> {employee.employment_status}
@@ -146,7 +146,7 @@ const HrView = () => {
           </Col>
           <Col md={6}>
             <div className="profile-field">
-              <span>Birthday:</span> {employee.birthday}
+              <span>Birthday:</span> {new Date(employee.birthday).toLocaleDateString("en-GB")}
             </div>
             <div className="profile-field">
               <span>Marital Status:</span> {employee.marital_state}

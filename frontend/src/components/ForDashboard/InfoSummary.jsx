@@ -16,7 +16,7 @@ export default function InfoSummary({profileData}) {
         <strong>Department:</strong> {profileData?.department}
       </p>
       <p>
-        <strong>Date of Birth:</strong> {profileData?.date_of_birth}
+        <strong>Date of Birth:</strong> {new Date(profileData?.date_of_birth).toLocaleDateString("en-GB")}
       </p>
       {/* <p>
         <strong>Working Since:</strong> 12/05/2020

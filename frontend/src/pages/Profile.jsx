@@ -66,7 +66,7 @@ const Profile = () => {
               </div>
               <div className="profile-field">
                 <span>Date of Birth:</span>{" "}
-                {new Date(profileData?.date_of_birth).toLocaleDateString()}
+                {new Date(profileData?.date_of_birth).toLocaleDateString("en-GB")}
               </div>
               <div className="profile-field">
                 <span>Pay Grade:</span> {profileData?.pay_grade}

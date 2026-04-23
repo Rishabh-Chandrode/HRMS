@@ -57,7 +57,7 @@ const LeaveReport = () => {
       doc.text(`${index + 1}.`, 10, yOffset);
       doc.text(`Name: ${leave.employee_name}`, 10, yOffset + 10);
       doc.text(`Employee Position: ${leave.job_title}`, 10, yOffset + 20);
-      doc.text(`Leave Start: ${leave.leave_start_date}`, 10, yOffset + 30);
+      doc.text(`Leave Start: ${new Date(leave.leave_start_date).toLocaleDateString("en-GB")}`, 10, yOffset + 30);
       doc.text(`Leave Type: ${leave.leave_type}`, 10, yOffset + 40);
       doc.text(`Leave Status: ${leave.leave_status}`, 10, yOffset + 50);
 
@@ -110,7 +110,7 @@ const LeaveReport = () => {
                   <tr key={index}>
                     <td>{leave.employee_name}</td>
                     <td>{leave.job_title}</td>
-                    <td>{leave.leave_start_date}</td>
+                    <td>{new Date(leave.leave_start_date).toLocaleDateString("en-GB")}</td>
                     <td>{leave.leave_type}</td>
                     <td>{leave.leave_status}</td>
                   </tr>

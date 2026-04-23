@@ -66,8 +66,8 @@ const LeaveHistory = () => {
             <tbody>
               {leaveData.map((leave, index) => (
                 <tr key={index}>
-                  <td>{new Date(leave.start_date).toLocaleDateString()}</td>
-                  <td>{new Date(leave.end_date).toLocaleDateString()}</td>
+                  <td>{new Date(leave.start_date).toLocaleDateString("en-GB")}</td>
+                  <td>{new Date(leave.end_date).toLocaleDateString("en-GB")}</td>
                   <td>{leave.type}</td>
                   <td>{leave.status}</td>
                 </tr>
