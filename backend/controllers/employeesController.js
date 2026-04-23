@@ -144,3 +144,48 @@ export const getEmployeeByIdForHr = (req, res) => {
       }
 
 
+
+export const exportEmployeesCSV = (req, res) => {
+  const query = `
+    SELECT 
+      CONCAT(e.first_name, ' ', e.last_name) AS Name,
+      e.designation AS Designation,
+      d.name AS Department,
+      e.salary AS Salary
+    FROM 
+      employee e
+    LEFT JOIN 
+      department d ON e.dept_id = d.dept_id
+    ORDER BY 
+      e.first_name, e.last_name;
+  `;
+
+  db.query(query, (err, results) => {
+    if (err) {
+      console.error("Error exporting employees to CSV:", err);
+      return res.status(500).send("Server error");
+    }
+
+    if (results.length === 0) {
+      return res.status(404).send("No employees found");
+    }
+
+    const headers = ["Name", "Designation", "Department", "Salary"];
+    const csvRows = [headers.join(",")];
+
+    results.forEach(row => {
+      const values = headers.map(header => {
+        const val = row[header] !== null ? row[header] : "";
+        // Escape quotes and wrap in quotes to handle commas in values
+        return `"${String(val).replace(/"/g, '""')}"`;
+      });
+      csvRows.push(values.join(","));
+    });
+
+    const csvString = csvRows.join("\n");
+
+    res.setHeader("Content-Type", "text/csv");
+    res.setHeader("Content-Disposition", "attachment; filename=employees_list.csv");
+    res.status(200).send(csvString);
+  });
+};

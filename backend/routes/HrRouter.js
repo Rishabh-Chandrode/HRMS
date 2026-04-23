@@ -1,8 +1,7 @@
 import { Router } from "express";
 import { db } from "../config/db.js";
 import { getJobTitles, getPayGrades, getDepartments ,employmentStats} from '../controllers/metadataController.js';
-import { getAllEmployees } from '../controllers/employeesController.js';
-import { getEmployeeByIdForHr,getEachEmployeeCostumAttributes } from '../controllers/employeesController.js';
+import { getAllEmployees, getEmployeeByIdForHr, getEachEmployeeCostumAttributes, exportEmployeesCSV } from '../controllers/employeesController.js';
 import { updateEmployeeData} from '../controllers/updateEmployeeDataController.js';
 
 const router = Router();
@@ -37,5 +36,7 @@ router.get("/attributes/:id/",getEachEmployeeCostumAttributes)
 
 
 
+
+router.get("/export-csv", exportEmployeesCSV);
 
 export default router;

@@ -88,10 +88,23 @@ const EmployeeInfoManagement = () => {
     setSelectedGender(e.target.value);
   };
 
-  const handleEmployeeClick = (employeeId) => {
-    navigate(`/employee/${employeeId}`);
+  const handleDownloadCSV = async () => {
+    try {
+      const response = await axiosInstance.get('/auth/Hr/export-csv', {
+        responseType: 'blob',
+      });
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'employees_list.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error('Error downloading CSV:', error);
+      alert('Failed to download CSV');
+    }
   };
-
 
 
   const changeFilter = (event) => {
@@ -173,6 +186,13 @@ const EmployeeInfoManagement = () => {
               <option key={gender} value={gender}>{gender}</option>
             ))}
           </select>
+          <button 
+            className="btn btn-success" 
+            onClick={handleDownloadCSV}
+            style={{height: '45px', marginLeft: '10px'}}
+          >
+            Download CSV
+          </button>
         </div>
       </header>
 
